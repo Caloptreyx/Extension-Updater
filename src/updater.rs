@@ -814,11 +814,22 @@ impl Actor {
     };
 
     async fn log(&self, state: &State, event: &str, data: serde_json::Value) {
+        #[cfg(panel_1_3_plus)]
         let options = CreateAdminActivityOptions {
             user_uuid: self.user_uuid,
             impersonator_uuid: self.impersonator_uuid,
             api_key_uuid: self.api_key_uuid,
             admin_api_key_uuid: None,
+            event: event.into(),
+            ip: self.ip.map(Into::into),
+            data,
+            created: None,
+        };
+        #[cfg(not(panel_1_3_plus))]
+        let options = CreateAdminActivityOptions {
+            user_uuid: self.user_uuid,
+            impersonator_uuid: self.impersonator_uuid,
+            api_key_uuid: self.api_key_uuid,
             event: event.into(),
             ip: self.ip.map(Into::into),
             data,
