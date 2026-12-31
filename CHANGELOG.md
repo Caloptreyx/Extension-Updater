@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Works on Calagopus Panel 1.3.0 as well as 1.2.11: admin activity entries use the 1.3
+  logger/options shape (detected at build time), and actor user ids follow the 1.3 types.
+
 ## 0.2.2
 
 - Discord cards: a backslash in an extension name or version can no longer undo the markdown
