@@ -818,6 +818,7 @@ impl Actor {
             user_uuid: self.user_uuid,
             impersonator_uuid: self.impersonator_uuid,
             api_key_uuid: self.api_key_uuid,
+            admin_api_key_uuid: None,
             event: event.into(),
             ip: self.ip.map(Into::into),
             data,
