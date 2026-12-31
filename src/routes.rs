@@ -23,7 +23,7 @@ use utoipa_axum::router::OpenApiRouter;
 
 fn actor(logger: &GetAdminActivityLogger) -> Actor {
     Actor {
-        user_uuid: Some(logger.user_uuid),
+        user_uuid: logger.user_uuid,
         impersonator_uuid: logger.impersonator_uuid,
         api_key_uuid: logger.api_key_uuid,
         ip: Some(logger.ip),
