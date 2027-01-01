@@ -237,12 +237,16 @@ export function RunResult({
         title={rollback ? tExt('run.failedRollback', {}) : tExt('run.failed', {})}
         {...dismissProps}
       >
-        <Stack gap='xs' align='flex-start'>
-          {run.message && <Code block>{run.message}</Code>}
+        <Stack gap='xs' align='flex-start' className='min-w-0 max-w-full'>
+          {run.message && (
+            <Code block className='whitespace-pre-wrap break-words max-w-full'>
+              {run.message}
+            </Code>
+          )}
           {run.failed_extensions.length > 0 && (
             <span>{tExt('run.failedExtensions', { extensions: run.failed_extensions.join(', ') })}</span>
           )}
-          <span>{tExt('run.restored', {})}</span>
+          <span className='break-words'>{tExt('run.restored', {})}</span>
           {(onViewLog || onRetry) && (
             <Group gap='xs'>
               {onViewLog && (

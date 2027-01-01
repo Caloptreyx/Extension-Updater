@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- The failed-update alert wraps long error messages and the "previous versions were put back"
+  line inside the card instead of clipping them off the right edge on narrow screens.
+
 ## 0.3.0
 
 - Works on Calagopus Panel 1.3.0 as well as 1.2.11: admin activity entries use the 1.3
